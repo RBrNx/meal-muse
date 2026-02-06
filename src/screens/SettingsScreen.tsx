@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 
-export const SettingsScreen: React.FC = () => {
+const SettingsScreen: React.FC = () => {
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Settings Screen</Text>
@@ -28,3 +28,5 @@ const styles = StyleSheet.create({
     color: '#666',
   },
 });
+
+export default SettingsScreen;

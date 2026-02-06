@@ -1,14 +1,15 @@
 import React from 'react';
-import {
-  NavigationContainer,
-  NavigationContainerRef,
-} from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { HomeScreen } from '../screens/HomeScreen';
-import { SettingsScreen } from '../screens/SettingsScreen';
+import { DiamondPlus } from 'lucide-react-native';
+import { NavigationContainer, NavigationContainerRef } from '@react-navigation/native';
+import HomeScreen from '../screens/HomeScreen';
+import SettingsScreen from '../screens/SettingsScreen';
+import AddMealScreen from '@features/addMeal/AddMealScreen';
+import { Colours, Theme } from '@library/styles';
 
 export type RootTabParamList = {
   Home: undefined;
+  AddMeal: undefined;
   Settings: undefined;
 };
 
@@ -16,16 +17,16 @@ const Tab = createBottomTabNavigator<RootTabParamList>();
 
 export const RootNavigator = React.forwardRef<NavigationContainerRef<RootTabParamList>>((_, ref) => {
   return (
-    <NavigationContainer ref={ref}>
+    <NavigationContainer ref={ref} theme={Theme.NavigationTheme}>
       <Tab.Navigator
         screenOptions={{
-          headerShown: true,
-          tabBarActiveTintColor: '#007AFF',
-          tabBarInactiveTintColor: '#999',
+          headerShown: false,
+          tabBarActiveTintColor: Colours.primary,
+          tabBarInactiveTintColor: Colours.mutedText,
         }}
       >
         <Tab.Screen
-          name="Home"
+          name='Home'
           component={HomeScreen}
           options={{
             title: 'Home',
@@ -33,7 +34,16 @@ export const RootNavigator = React.forwardRef<NavigationContainerRef<RootTabPara
           }}
         />
         <Tab.Screen
-          name="Settings"
+          name='AddMeal'
+          component={AddMealScreen}
+          options={{
+            title: 'Add Meal',
+            tabBarLabel: 'Add Meal',
+            tabBarIcon: ({ color, size }) => <DiamondPlus color={color} size={size} />,
+          }}
+        />
+        <Tab.Screen
+          name='Settings'
           component={SettingsScreen}
           options={{
             title: 'Settings',

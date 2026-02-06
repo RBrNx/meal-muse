@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 
-export const HomeScreen: React.FC = () => {
+const HomeScreen: React.FC = () => {
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Home Screen</Text>
@@ -28,3 +28,5 @@ const styles = StyleSheet.create({
     color: '#666',
   },
 });
+
+export default HomeScreen;

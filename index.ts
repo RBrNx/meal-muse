@@ -1,10 +1,11 @@
 import { registerRootComponent } from 'expo';
 
 if (__DEV__) {
-  require("./src/config/reactotron");
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  require('./src/config/reactotron');
 }
 
-import App from './App';
+import App from './src/App';
 
 // registerRootComponent calls AppRegistry.registerComponent('main', () => App);
 // It also ensures that whether you load the app in Expo Go or in a native build,
